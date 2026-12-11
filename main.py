@@ -8,7 +8,29 @@ class Plant:
 
     def __str__(self):
         return f"I am a {type(self).__name__} and I have {self.energy} energy!" 
+    
+class Potato(Plant):
+    def __init__(self,starting_energy):
+        super().__init__(starting_energy)
+        self.tubers = []
 
+    def sprout_tuber(self):
+        if self.energy > 30:
+            self.tubers.append(Tuber())
+            self.energy -= 30
+    def absorb_sunlight(self, sunlight_energy):
+        self.energy += sunlight_energy
+        if len(self.tubers) > 0:
+            new_sunlight_energy = sunlight_energy // (len(self.tubers) * 2)
+            for tuber in self.tubers:
+                tuber.energy += new_sunlight_energy
+                self.energy -= new_sunlight_energy
+    
+
+class Tuber:
+    def __init__(self):
+        self.energy = 30
+    
 
 ##########################################
 #       Add your new classes here!       #
